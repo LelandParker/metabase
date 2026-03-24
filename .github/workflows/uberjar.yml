@@ -224,7 +224,7 @@ jobs:
 
       - name: Run Trivy vulnerability scanner if master (ee)
         if: ${{ (github.ref_name == 'master') && matrix.edition == 'ee' }}
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@0.35.0
         env:
           TRIVY_OFFLINE_SCAN: true
         with:
@@ -235,7 +235,7 @@ jobs:
 
       - name: Run Trivy vulnerability scanner if master (oss)
         if: ${{ (github.ref_name == 'master') && matrix.edition == 'oss' }}
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@0.35.0
         env:
           TRIVY_OFFLINE_SCAN: true
         with:
@@ -246,7 +246,7 @@ jobs:
 
       - name: Run Trivy vulnerability scanner if dev branch
         if: ${{ !(startsWith(github.ref_name,'master') || startsWith(github.ref_name,'backport')) && matrix.edition == 'ee' }}
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@0.35.0
         env:
           TRIVY_OFFLINE_SCAN: true
         with:
